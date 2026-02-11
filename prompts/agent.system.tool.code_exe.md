@@ -2,11 +2,10 @@
 
 execute terminal commands python nodejs code for computation or software tasks
 place code in "code" arg; escape carefully and indent properly
-select "runtime" arg: "terminal" "python" "nodejs" "output"
+select "runtime" arg: "terminal" "python" "nodejs" "output" "reset"
 select "session" number, 0 default, others for multitasking
-if code runs long, use runtime "output" to wait
-use argument reset true on next call to kill previous process when stuck default false
-use "pip" "npm" "apt-get" in "terminal" to install package
+if code runs long, use "output" to wait, "reset" to kill process
+use "pip" "npm" "apt-get" in "terminal" to install packages
 to output, use print() or console.log()
 if tool outputs error, adjust code before retrying; 
 important: check code for placeholders or demo data; replace with real variables; don't reuse snippets
@@ -15,26 +14,7 @@ check dependencies before running code
 output may end with [SYSTEM: ...] information comming from framework, not terminal
 usage:
 
-
-1 execute terminal command
-~~~json
-{
-    "thoughts": [
-        "Need to do...",
-        "Need to install...",
-    ],
-    "headline": "Installing zip package via terminal",
-    "tool_name": "code_execution_tool",
-    "tool_args": {
-        "runtime": "terminal",
-        "session": 0,
-        "reset": false,
-        "code": "apt-get install zip",
-    }
-}
-~~~
-
-2 execute python code
+1 execute python code
 
 ~~~json
 {
@@ -48,33 +28,29 @@ usage:
     "tool_args": {
         "runtime": "python",
         "session": 0,
-        "reset": false,
         "code": "import os\nprint(os.getcwd())",
     }
 }
 ~~~
 
-3 execute nodejs code
-
+2 execute terminal command
 ~~~json
 {
     "thoughts": [
         "Need to do...",
-        "I can use...",
-        "Then I can...",
+        "Need to install...",
     ],
-    "headline": "Executing Javascript code to check current directory",
+    "headline": "Installing zip package via terminal",
     "tool_name": "code_execution_tool",
     "tool_args": {
-        "runtime": "nodejs",
+        "runtime": "terminal",
         "session": 0,
-        "reset": false,
-        "code": "console.log(process.cwd());",
+        "code": "apt-get install zip",
     }
 }
 ~~~
 
-4 wait for output with long-running scripts
+2.1 wait for output with long-running scripts
 ~~~json
 {
     "thoughts": [
@@ -84,6 +60,21 @@ usage:
     "tool_name": "code_execution_tool",
     "tool_args": {
         "runtime": "output",
+        "session": 0,
+    }
+}
+~~~
+
+2.2 reset terminal
+~~~json
+{
+    "thoughts": [
+        "code_execution_tool not responding...",
+    ],
+    "headline": "Resetting unresponsive terminal session",
+    "tool_name": "code_execution_tool",
+    "tool_args": {
+        "runtime": "reset",
         "session": 0,
     }
 }
